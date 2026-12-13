@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fondo interactivo de Nana</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Canvas de fondo con puntos, brillos, fresas y orbes estilo Vivienne Westwood -->
+  <canvas id="nana-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cabecera superior mínima -->
+  <header class="site-header">
+    <span class="brand-mark">707 // NANA</span>
+    <div class="header-right">
+      <button id="harmony-toggle" class="nana-btn nana-btn--outline" type="button">
+        Estado: Dualidad
+      </button>
+      <!-- Orbe: graves = escala, medios = color, agudos = brillo -->
+      <div id="audio-orb" class="orb" aria-hidden="true">
+        <span class="orb-halo"></span>
+        <span class="orb-core"></span>
+        <span class="orb-tint"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero centrado sobre el campo de partículas -->
+  <main class="hero-center">
+    <div class="hero-card">
+      <p class="kicker">ESTÉTICA MANGA · CANVAS INTERACTIVO</p>
+      <h1>Fondo interactivo de Nana</h1>
+      <p class="description">
+        La dualidad entre la dulzura rosa y la rebeldía negra resuelta en un mismo espacio. Mueve el cursor para disolver las partículas y verlas renacer en toda la pantalla. Elige una canción y deja que el ritmo las haga brillar, bailar y desaparecer.
+      </p>
+      <div class="hero-actions">
+        <a href="#portafolios" id="portfolio-btn" class="nana-btn">
+          Ver portafolios de los proyectados
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Reproductor: la música que elijas mueve las partículas -->
+  <section id="audio-player" class="player" aria-label="Reproductor de música">
+    <canvas id="spectrum" class="spectrum" aria-hidden="true"></canvas>
+    <input type="file" id="audio-file" class="visually-hidden" accept="audio/*" />
+    <label for="audio-file" class="player-file">Elegir canción</label>
+
+    <div class="player-transport">
+      <button id="audio-restart" class="player-icon" type="button" aria-label="Volver al inicio" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="wave" d="M6 5v14"/><path d="M19 5L9 12l10 7z"/></svg>
+      </button>
+      <button id="audio-play" class="player-play" type="button" aria-label="Reproducir" disabled>
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+    </div>
+
+    <div class="player-track">
+      <div class="player-meta">
+        <span id="audio-title" class="player-title">Ninguna canción elegida</span>
+        <span id="audio-time" class="player-time">0:00 / 0:00</span>
+      </div>
+      <input id="audio-seek" class="player-range" type="range" min="0" max="1000" value="0" aria-label="Posición de la canción" disabled />
+    </div>
+
+    <div class="player-volume">
+      <button id="audio-mute" class="player-icon" type="button" aria-label="Silenciar">
+        <svg class="icon-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+        <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 9l5 6M21 9l-5 6"/></svg>
+      </button>
+      <input id="audio-volume" class="player-range" type="range" min="0" max="100" value="70" aria-label="Volumen" />
+    </div>
+
+    <!-- Medidor de graves, medios y agudos -->
+    <div class="player-meters">
+      <div class="meter" aria-hidden="true">
+        <span class="meter-label">Graves<i id="beat-dot" class="beat-dot"></i></span>
+        <div class="meter-track"><div id="meter-bass" class="meter-fill"></div></div>
+      </div>
+      <div class="meter" aria-hidden="true">
+        <span class="meter-label">Medios</span>
+        <div class="meter-track"><div id="meter-mid" class="meter-fill"></div></div>
+      </div>
+      <div class="meter" aria-hidden="true">
+        <span class="meter-label">Agudos</span>
+        <div class="meter-track"><div id="meter-treble" class="meter-fill"></div></div>
+      </div>
+      <p id="audio-status" class="meter-status" aria-live="polite">Elige una canción para empezar</p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
